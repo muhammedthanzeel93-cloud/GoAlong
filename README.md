@@ -1,85 +1,158 @@
-# Kerala Tourism Platform ("Keram") — Production UI/UX Design System & Developer Handoff
+# Kerala Tourism Platform ("Keram") — Full-Stack Monorepo
 
-Welcome to the **Keram Kerala Tourism Platform** multi-platform UI/UX design architecture and developer handoff repository. This repository houses the complete design audit, DTCG design tokens, 59-screen specifications across 5 applications, 11 end-to-end interactive UX workflows, 22-category component library, 9 core validated user journeys, responsive layout blueprints, WCAG 2.2 AA accessibility audit, and production developer handoff package.
-
----
-
-## 🎨 Visual Identity & Brand Foundation (Frozen v3.0 LTS)
-
-- **Core Theme:** Kerala Nature + Premium Travel
-- **Brand Palette:**
-  - Primary Forest Green: `#145C43`
-  - Secondary Nature Green: `#78A878` (Light Tint Container: `#EBF4EB`)
-  - Warm Cream Canvas: `#F8F7F1` (Elevated White Container: `#FFFFFF`)
-  - Accent Sunset Orange (Visual Graphic Elements): `#E99A54`
-  - Accessible Sunset Terracotta (Text, Links & CTAs): `#B85D19` (WCAG 2.2 AA 4.61:1)
-  - Deep Charcoal: `#202A25` (Secondary Muted: `#526058`)
-- **Typography Standard:** `Inter` across all interface controls, data tables, mobile screens, and metadata. Optional serif accents reserved for public web hero titles.
-- **Corner Radii:** `8px` (`radius-sm`), `12px` (`radius-md`), `16px` (`radius-lg`), `20px` (`radius-xl`), `9999px` (`radius-full`).
-- **Standard Viewports:** Desktop (1440px), Tablet (768px), Mobile Handheld (390px).
+Welcome to the **Keram Kerala Tourism Platform** full-stack monorepo. This monorepo unites the complete multi-platform ecosystem: tourist website, mobile application, business partner portal, government administration dashboard, shared TypeScript packages, and modular monolith backend API.
 
 ---
 
-## 📂 Master Deliverables Directory
+## 🏛 Architecture & Tech Stack
 
 ```
-📁 My Travelroad-v1
-│
-├── 📁 docs/
-│   ├── 📁 handoff/
-│   │   ├── 01_master_developer_handoff_package.md     # Production Master Handoff Report
-│   │   ├── 02_screen_inventory_and_identifiers.md    # 59 Screens with Unique IDs & Routes
-│   │   ├── 03_frozen_design_system_specification.md  # Frozen Design Tokens & Components (v3.0)
-│   │   ├── 04_form_validation_and_states_matrix.md   # Form Validation Regex, Copy & States
-│   │   ├── 05_navigation_map_and_routing_tree.md     # Global Routing Tree across all 5 Apps
-│   │   ├── 06_development_readiness_checklist.md     # Definition of Ready (DoR) Sign-Off
-│   │   └── 08_developer_handoff_specification.md     # Initial Engineering Handoff Specs
-│   │
-│   ├── 📁 screens/
-│   │   ├── 01_website_screens_specification.md       # 19 Complete Website Screens
-│   │   ├── 02_mobile_screens_specification.md        # 20 Complete Mobile Screens (iOS & Android)
-│   │   ├── 03_admin_dashboard_specification.md       # 10 Admin Governance Modules
-│   │   └── 04_business_dashboard_specification.md    # 10 Business Modules (4 Provider Types)
-│   │
-│   ├── 📁 flows/
-│   │   ├── 05_user_journeys_and_prototypes.md        # 11 Connected UX Workflows (Flows A through K)
-│   │   └── 09_validated_user_journeys_audit.md       # Audit of 9 Core End-to-End Journeys
-│   │
-│   ├── 📁 design-system/
-│   │   ├── 03_figma_page_structure.md             # 9-page Master Figma taxonomy
-│   │   ├── 04_design_tokens.json                  # DTCG-compliant machine-readable tokens
-│   │   ├── 04_design_tokens_specification.md      # Human-readable token documentation
-│   │   ├── 05_reusable_component_inventory.md     # Initial atomic component inventory
-│   │   ├── 06_component_library_master.md            # 22 Master Component Sets with 7 States
-│   │   └── 06_responsive_layout_specifications.md # 12-col / 8-col / 4-col responsive rules
-│   │
-│   ├── 📁 audit/
-│   │   ├── 01_existing_design_audit_report.md     # 10-point Stitch Senior Reviewer audit
-│   │   ├── 02_missing_screen_inventory.md         # 12-feature gap analysis & screen mapping
-│   │   └── 07_accessibility_issue_log.md          # WCAG 2.2 Level AA compliance matrix
-│   │
-│   ├── 📁 qa/
-│   │   └── 07_qa_review_and_correction_report.md     # Senior QA Reviewer Audit & 8 Remediations
-│   │
-│   └── 📁 roadmap/
-│       └── 08_day_02_recommended_design_tasks.md  # Day 02 task breakdown
-│
-└── README.md                                      # Master Project Index
+┌────────────────────────────────────────────────────────────────────────┐
+│                        MONOREPO WORKSPACES                             │
+├────────────────────┬───────────────────────────────────┬───────────────┤
+│ APPLICATION        │ TECHNOLOGY STACK                  │ PORT / TARGET │
+├────────────────────┼───────────────────────────────────┼───────────────┤
+│ `apps/web`         │ Next.js 14 (App Router) + TS      │ Port 3000     │
+│ `apps/mobile`      │ React Native + Expo SDK 51 + TS   │ Metro 8081    │
+│ `apps/business`    │ Next.js 14 (App Router) + TS      │ Port 3001     │
+│ `apps/admin`       │ Next.js 14 (App Router) + TS      │ Port 3002     │
+│ `server`           │ Node.js + Express.js + Mongoose   │ Port 5000     │
+├────────────────────┼───────────────────────────────────┼───────────────┤
+│ `packages/*`       │ Shared TypeScript Libraries       │ Core Workspace│
+└────────────────────┴───────────────────────────────────┴───────────────┘
 ```
 
 ---
 
-## 🚀 Quick Links for Frontend Implementation
+## 📂 Folder Structure
 
-- **[Master Developer Handoff Package](docs/handoff/01_master_developer_handoff_package.md)**
-- **[Screen Inventory & Identifiers (59 Screens)](docs/handoff/02_screen_inventory_and_identifiers.md)**
-- **[Frozen Design System Tokens (v3.0 LTS)](docs/handoff/03_frozen_design_system_specification.md)**
-- **[Form Validation & System States Matrix](docs/handoff/04_form_validation_and_states_matrix.md)**
-- **[Navigation Map & Global Routing Tree](docs/handoff/05_navigation_map_and_routing_tree.md)**
-- **[Validated 9 Core User Journeys](docs/flows/09_validated_user_journeys_audit.md)**
-- **[Development Readiness Sign-Off Checklist](docs/handoff/06_development_readiness_checklist.md)**
-- **[Component Library Master (22 Categories)](docs/design-system/06_component_library_master.md)**
-- **[Website Screens (19 Screens)](docs/screens/01_website_screens_specification.md)**
-- **[Mobile Handheld Screens (20 Screens)](docs/screens/02_mobile_screens_specification.md)**
-- **[Admin Dashboard (10 Modules)](docs/screens/03_admin_dashboard_specification.md)**
-- **[Business Dashboard (10 Modules)](docs/screens/04_business_dashboard_specification.md)**
+```
+c:\Users\aysha\Downloads\My Travelroad\My Travelroad-v1\
+├── apps/
+│   ├── web/                    # Next.js Tourist Website (Port 3000)
+│   ├── mobile/                 # Expo React Native App (Metro 8081)
+│   ├── business/               # Next.js Partner Portal (Port 3001)
+│   └── admin/                  # Next.js Admin Governance Desk (Port 3002)
+│
+├── server/                     # Express.js Modular Backend API (Port 5000)
+│   ├── src/
+│   │   ├── config/             # Environment validation & Mongoose manager
+│   │   ├── controllers/        # Express HTTP controllers (HealthController)
+│   │   ├── middleware/         # ErrorHandler, NotFoundHandler, RequestLogger
+│   │   ├── repositories/       # Database access layer
+│   │   ├── routes/             # API v1 routes
+│   │   ├── services/           # Business logic layer
+│   │   ├── app.ts              # Express application configuration
+│   │   └── index.ts            # HTTP server entry point
+│   ├── scripts/                # Verification & test scripts
+│   ├── package.json
+│   └── tsconfig.json
+│
+├── packages/
+│   ├── constants/              # Kerala 14 Districts, HTTP codes, Design Tokens
+│   ├── shared-types/           # Domain TypeScript interfaces, DTOs & Enums
+│   ├── validation/             # Zod validation schemas for requests & forms
+│   └── api-client/             # Typed HTTP client wrapper for applications
+│
+├── docs/                       # Complete UI/UX Design System & Handoff Specs
+│   ├── audit/                  # Stitch Design Audit & Accessibility Logs
+│   ├── design-system/          # Frozen Tokens (v3.0 LTS) & Component Library
+│   ├── flows/                  # 11 Connected UX Workflows & 9 Validated Journeys
+│   ├── handoff/                # Developer Handoff Package & Readiness Checklists
+│   ├── qa/                     # Senior QA Review & Correction Reports
+│   ├── roadmap/                # Phased Milestone Roadmaps
+│   └── screens/                # 59 Detailed Screen Specifications
+│
+├── .env.example                # Unified Environment Variable Template
+├── .eslintrc.json              # Monorepo ESLint Configuration
+├── .gitignore                  # Git Ignore Rules
+├── .npmrc                      # Legacy peer-deps configuration
+├── .prettierrc                 # Code Formatting Standards
+├── package.json                # Root npm Workspaces Definition
+├── tsconfig.base.json          # Shared Strict TypeScript Configuration
+└── README.md                   # Monorepo Documentation
+```
+
+---
+
+## 🚀 Development Commands
+
+### Running Individual Applications
+
+```bash
+# 1. Backend API (Port 5000)
+npm run dev:server
+
+# 2. Tourist Website (Port 3000)
+npm run dev:web
+
+# 3. Business Partner Dashboard (Port 3001)
+npm run dev:business
+
+# 4. Admin Governance Dashboard (Port 3002)
+npm run dev:admin
+
+# 5. Tourist Mobile App (Expo Metro Bundler)
+npm run dev:mobile
+```
+
+### Monorepo Build & Quality Commands
+
+```bash
+# Build all shared packages
+npm run build:packages
+
+# Build backend server
+npm run build:server
+
+# Build all production applications
+npm run build
+
+# Run TypeScript typechecks across all 9 workspaces
+npm run typecheck
+
+# Run ESLint across entire repository
+npm run lint
+
+# Check code formatting with Prettier
+npm run format:check
+```
+
+---
+
+## 🩺 Backend Health Check Endpoint
+
+```http
+GET /api/v1/health
+```
+
+### Sample Response (Safe & Secret-Free):
+```json
+{
+  "success": true,
+  "data": {
+    "service": "keram-backend-api",
+    "version": "1.0.0",
+    "status": "ok",
+    "uptime": 124,
+    "timestamp": "2026-11-13T06:22:43.153Z",
+    "database": {
+      "status": "connected",
+      "readyState": 1
+    }
+  },
+  "timestamp": "2026-11-13T06:22:43.157Z"
+}
+```
+
+*Note:* If MongoDB is not running, the server operates in degraded mode (`status: "degraded"`, `database.status: "disconnected"`) without crashing or exposing connection credentials.
+
+---
+
+## 🌿 Git Branching Strategy
+
+- `main`: Protected production release branch.
+- `development`: Active integration and staging branch (current working branch).
+- **Feature Branches:** `feature/KT-[TicketID]-[description]` (e.g., `feature/KT-101-destination-search`).
+- **Bugfix Branches:** `bugfix/KT-[TicketID]-[description]` (e.g., `bugfix/KT-204-booking-timer`).
+- **Policy:** Never push directly to remote origin without explicit architectural review and approval.
