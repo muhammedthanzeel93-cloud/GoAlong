@@ -1,4 +1,12 @@
-import type { KeralaDistrict } from '@keram/constants';
+import type {
+  KeralaDistrict,
+  AccountType,
+  AccountStatus,
+  BusinessType,
+  VerificationStatus,
+  AdminLevel,
+  AdminPermission,
+} from '@keram/constants';
 
 /**
  * Standard API Response Envelopes
@@ -143,4 +151,88 @@ export interface Booking {
   qrCodeVoucher?: string;
   createdAt: string;
   updatedAt: string;
+}
+
+/**
+ * Core Account & Identity Interfaces
+ */
+export interface IAccount {
+  id: string;
+  email: string;
+  accountType: AccountType;
+  status: AccountStatus;
+  emailVerifiedAt: Date | null;
+  lastLoginAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface ITouristProfile {
+  id: string;
+  accountId: string;
+  firstName: string;
+  lastName: string;
+  profileImage: string | null;
+  bio: string | null;
+  phoneNumber: string | null;
+  preferredLanguage: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface IBusinessAddress {
+  street: string;
+  city: string;
+  district: KeralaDistrict;
+  state: string;
+  pincode: string;
+}
+
+export interface IBusinessDocument {
+  documentType: string;
+  storageKey: string;
+  fileName: string;
+  mimeType: string;
+  uploadedAt: Date;
+}
+
+export interface IBusinessProfile {
+  id: string;
+  accountId: string;
+  businessName: string;
+  businessType: BusinessType;
+  businessAddress: IBusinessAddress;
+  contactNumber: string;
+  verificationStatus: VerificationStatus;
+  documents: IBusinessDocument[];
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface IAdminProfile {
+  id: string;
+  accountId: string;
+  displayName: string;
+  permissions: AdminPermission[];
+  adminLevel: AdminLevel;
+  mfaEnabled: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface IDeviceInformation {
+  userAgent?: string;
+  ipAddress?: string;
+  platform?: string;
+  deviceName?: string;
+}
+
+export interface ISession {
+  id: string;
+  accountId: string;
+  refreshTokenHash: string;
+  deviceInformation: IDeviceInformation;
+  expiresAt: Date;
+  revokedAt: Date | null;
+  createdAt: Date;
 }

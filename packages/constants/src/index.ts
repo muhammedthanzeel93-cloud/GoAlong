@@ -109,3 +109,60 @@ export const USER_ROLES = {
   ADMIN: 'ADMIN',
   RT_OFFICER: 'RT_OFFICER',
 } as const;
+
+/**
+ * Account & Profile Constants
+ */
+export const ACCOUNT_TYPES = {
+  TOURIST: 'TOURIST',
+  BUSINESS: 'BUSINESS',
+  ADMIN: 'ADMIN',
+} as const;
+
+export type AccountType = typeof ACCOUNT_TYPES[keyof typeof ACCOUNT_TYPES];
+
+export const ACCOUNT_STATUSES = {
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  DEACTIVATED: 'DEACTIVATED',
+} as const;
+
+export type AccountStatus = typeof ACCOUNT_STATUSES[keyof typeof ACCOUNT_STATUSES];
+
+export const BUSINESS_TYPES = {
+  TRAVEL_AGENCY: 'TRAVEL_AGENCY',
+  HOTEL: 'HOTEL',
+  RESORT: 'RESORT',
+  HOMESTAY: 'HOMESTAY',
+  RESTAURANT: 'RESTAURANT',
+  OTHER: 'OTHER',
+} as const;
+
+export type BusinessType = typeof BUSINESS_TYPES[keyof typeof BUSINESS_TYPES];
+
+export const VERIFICATION_STATUSES = {
+  PENDING: 'PENDING',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export type VerificationStatus = typeof VERIFICATION_STATUSES[keyof typeof VERIFICATION_STATUSES];
+
+export const ADMIN_LEVELS = {
+  SUPER_ADMIN: 'SUPER_ADMIN',
+  DISTRICT_ADMIN: 'DISTRICT_ADMIN',
+  SUPPORT_ADMIN: 'SUPPORT_ADMIN',
+} as const;
+
+export type AdminLevel = typeof ADMIN_LEVELS[keyof typeof ADMIN_LEVELS];
+
+export const ADMIN_PERMISSIONS = {
+  MANAGE_USERS: 'MANAGE_USERS',
+  VERIFY_BUSINESS: 'VERIFY_BUSINESS',
+  MODERATE_DESTINATIONS: 'MODERATE_DESTINATIONS',
+  MANAGE_SYSTEM: 'MANAGE_SYSTEM',
+  VIEW_AUDIT_LOGS: 'VIEW_AUDIT_LOGS',
+} as const;
+
+export type AdminPermission = typeof ADMIN_PERMISSIONS[keyof typeof ADMIN_PERMISSIONS];

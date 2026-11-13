@@ -1,5 +1,7 @@
 export * from './auth.types.js';
 export * from './auth.model.js';
+export * from './account.model.js';
+export * from './session.model.js';
 export * from './auth.validation.js';
 export * from './auth.repository.js';
 export * from './auth.service.js';
