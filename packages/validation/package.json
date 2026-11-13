@@ -1,0 +1,19 @@
+{
+  "name": "@keram/validation",
+  "version": "1.0.0",
+  "description": "Zod validation schemas for requests and form contracts in Keram",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@keram/constants": "*",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

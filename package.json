@@ -1,0 +1,38 @@
+{
+  "name": "keram-monorepo",
+  "version": "1.0.0",
+  "description": "Kerala Tourism Multi-Platform Monorepo (Web, Mobile, Business, Admin, Server)",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "server",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build --workspace=@keram/constants && npm run build --workspace=@keram/shared-types && npm run build --workspace=@keram/validation && npm run build --workspace=@keram/api-client",
+    "build:server": "npm run build --workspace=@keram/server",
+    "build:web": "npm run build --workspace=@keram/web",
+    "build:business": "npm run build --workspace=@keram/business",
+    "build:admin": "npm run build --workspace=@keram/admin",
+    "build": "npm run build:packages && npm run build:server && npm run build:web && npm run build:business && npm run build:admin",
+    "dev:server": "npm run dev --workspace=@keram/server",
+    "dev:web": "npm run dev --workspace=@keram/web",
+    "dev:business": "npm run dev --workspace=@keram/business",
+    "dev:admin": "npm run dev --workspace=@keram/admin",
+    "dev:mobile": "npm run start --workspace=@keram/mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx --ignore-pattern dist --ignore-pattern .next",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "clean": "rimraf \"**/dist\" \"**/.next\" \"**/node_modules\""
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^8.57.1",
+    "prettier": "^3.3.3",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.6.3"
+  }
+}

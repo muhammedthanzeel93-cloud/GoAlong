@@ -1,0 +1,231 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "color": {
+    "brand": {
+      "primary": {
+        "value": "#145C43",
+        "type": "color",
+        "description": "Primary Forest Green - Main brand surfaces, primary buttons, active tabs, header branding"
+      },
+      "primary-hover": {
+        "value": "#0F4633",
+        "type": "color",
+        "description": "Interactive hover/press state for primary buttons"
+      },
+      "primary-active": {
+        "value": "#0A3325",
+        "type": "color",
+        "description": "Pressed active state for primary buttons"
+      },
+      "secondary": {
+        "value": "#78A878",
+        "type": "color",
+        "description": "Nature Green - Eco-badges, status highlights, environmental indicators"
+      },
+      "secondary-light": {
+        "value": "#EBF4EB",
+        "type": "color",
+        "description": "Subtle green tinted container background, icon badge fills"
+      },
+      "secondary-border": {
+        "value": "#C8E1C8",
+        "type": "color",
+        "description": "Eco card border stroke"
+      }
+    },
+    "accent": {
+      "sunset-visual": {
+        "value": "#E99A54",
+        "type": "color",
+        "description": "Sunset Orange - Graphical accents, card highlights, visual badge containers paired with dark text"
+      },
+      "sunset-text": {
+        "value": "#B85D19",
+        "type": "color",
+        "description": "Accessible Sunset Terracotta - Interactive text links, urgent status copy on cream (WCAG AA 4.61:1)"
+      },
+      "sunset-subtle": {
+        "value": "#FDF3EB",
+        "type": "color",
+        "description": "Warm orange container fill"
+      }
+    },
+    "neutral": {
+      "surface": {
+        "value": "#F8F7F1",
+        "type": "color",
+        "description": "Warm Cream canvas background, soft editorial texture"
+      },
+      "surface-container": {
+        "value": "#FFFFFF",
+        "type": "color",
+        "description": "Card white surface, elevated container resting background"
+      },
+      "surface-dim": {
+        "value": "#EFECE1",
+        "type": "color",
+        "description": "Dividers, subtle stroke borders, disabled container fill"
+      },
+      "surface-dark": {
+        "value": "#18241E",
+        "type": "color",
+        "description": "Dark navigation drawer, photo overlay scrim"
+      },
+      "text-primary": {
+        "value": "#202A25",
+        "type": "color",
+        "description": "Deep Charcoal - Primary headings, high-contrast readable body copy (11.4:1 AAA)"
+      },
+      "text-secondary": {
+        "value": "#526058",
+        "type": "color",
+        "description": "Subdued metadata, captions, secondary labels (5.32:1 AA)"
+      },
+      "text-muted": {
+        "value": "#7B8A82",
+        "type": "color",
+        "description": "Form placeholders, non-critical decorative icons"
+      }
+    },
+    "semantic": {
+      "error": {
+        "value": "#C83226",
+        "type": "color",
+        "description": "Validation failure, carrying capacity violation"
+      },
+      "error-surface": {
+        "value": "#FDF2F0",
+        "type": "color",
+        "description": "Error banner fill"
+      },
+      "warning": {
+        "value": "#D97706",
+        "type": "color",
+        "description": "Monsoon weather advisory, permit low quota"
+      },
+      "warning-surface": {
+        "value": "#FFFBEB",
+        "type": "color",
+        "description": "Warning banner fill"
+      },
+      "success": {
+        "value": "#15803D",
+        "type": "color",
+        "description": "Grama Panchayat approved, payment confirmed"
+      },
+      "success-surface": {
+        "value": "#F0FDF4",
+        "type": "color",
+        "description": "Success banner fill"
+      },
+      "info": {
+        "value": "#0369A1",
+        "type": "color",
+        "description": "NavIC satellite sync, live ferry departure update"
+      },
+      "info-surface": {
+        "value": "#F0F9FF",
+        "type": "color",
+        "description": "Info banner fill"
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "primary": { "value": "Inter, -apple-system, BlinkMacSystemFont, sans-serif", "type": "fontFamily" },
+      "editorial": { "value": "Playfair Display, Georgia, serif", "type": "fontFamily" }
+    },
+    "scale": {
+      "display-lg": {
+        "fontSize": { "value": "44px" },
+        "lineHeight": { "value": "52px" },
+        "fontWeight": { "value": "700" },
+        "letterSpacing": { "value": "-0.02em" }
+      },
+      "display-md": {
+        "fontSize": { "value": "36px" },
+        "lineHeight": { "value": "44px" },
+        "fontWeight": { "value": "600" },
+        "letterSpacing": { "value": "-0.015em" }
+      },
+      "heading-lg": {
+        "fontSize": { "value": "28px" },
+        "lineHeight": { "value": "36px" },
+        "fontWeight": { "value": "600" },
+        "letterSpacing": { "value": "-0.01em" }
+      },
+      "heading-md": {
+        "fontSize": { "value": "22px" },
+        "lineHeight": { "value": "28px" },
+        "fontWeight": { "value": "600" },
+        "letterSpacing": { "value": "0.0em" }
+      },
+      "heading-sm": {
+        "fontSize": { "value": "18px" },
+        "lineHeight": { "value": "24px" },
+        "fontWeight": { "value": "500" },
+        "letterSpacing": { "value": "0.0em" }
+      },
+      "body-lg": {
+        "fontSize": { "value": "16px" },
+        "lineHeight": { "value": "24px" },
+        "fontWeight": { "value": "400" },
+        "letterSpacing": { "value": "0.0em" }
+      },
+      "body-md": {
+        "fontSize": { "value": "14px" },
+        "lineHeight": { "value": "20px" },
+        "fontWeight": { "value": "400" },
+        "letterSpacing": { "value": "0.0em" }
+      },
+      "body-sm": {
+        "fontSize": { "value": "12px" },
+        "lineHeight": { "value": "16px" },
+        "fontWeight": { "value": "400" },
+        "letterSpacing": { "value": "+0.01em" }
+      },
+      "label-sm": {
+        "fontSize": { "value": "11px" },
+        "lineHeight": { "value": "14px" },
+        "fontWeight": { "value": "600" },
+        "letterSpacing": { "value": "+0.04em" }
+      }
+    }
+  },
+  "spacing": {
+    "space-micro": { "value": "2px", "type": "spacing" },
+    "space-1": { "value": "4px", "type": "spacing" },
+    "space-2": { "value": "8px", "type": "spacing" },
+    "space-3": { "value": "12px", "type": "spacing" },
+    "space-4": { "value": "16px", "type": "spacing" },
+    "space-6": { "value": "24px", "type": "spacing" },
+    "space-8": { "value": "32px", "type": "spacing" },
+    "space-12": { "value": "48px", "type": "spacing" },
+    "space-16": { "value": "64px", "type": "spacing" }
+  },
+  "borderRadius": {
+    "radius-sm": { "value": "8px", "type": "borderRadius", "description": "Form inputs, buttons, menu items" },
+    "radius-md": { "value": "12px", "type": "borderRadius", "description": "Standard cards, list tiles, dropdowns" },
+    "radius-lg": { "value": "16px", "type": "borderRadius", "description": "Featured cards, modals, map popovers" },
+    "radius-xl": { "value": "20px", "type": "borderRadius", "description": "Mobile bottom sheets, hero module containers" },
+    "radius-full": { "value": "9999px", "type": "borderRadius", "description": "Pill buttons, badges, chips, avatar rings" }
+  },
+  "elevation": {
+    "shadow-sm": {
+      "value": "0 1px 3px rgba(20, 92, 67, 0.05), 0 1px 2px rgba(32, 42, 37, 0.04)",
+      "type": "boxShadow"
+    },
+    "shadow-md": {
+      "value": "0 4px 8px -1px rgba(20, 92, 67, 0.08), 0 2px 4px -2px rgba(32, 42, 37, 0.05)",
+      "type": "boxShadow"
+    },
+    "shadow-lg": {
+      "value": "0 12px 24px -4px rgba(20, 92, 67, 0.10), 0 4px 6px -2px rgba(32, 42, 37, 0.04)",
+      "type": "boxShadow"
+    },
+    "backdrop-blur": {
+      "value": "blur(12px)",
+      "type": "filter"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@keram/api-client",
+  "version": "1.0.0",
+  "description": "Typed HTTP API client for Kerala Tourism frontends",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@keram/constants": "*",
+    "@keram/shared-types": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

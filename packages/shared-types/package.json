@@ -1,0 +1,18 @@
+{
+  "name": "@keram/shared-types",
+  "version": "1.0.0",
+  "description": "Shared TypeScript definitions and DTOs for Kerala Tourism ecosystem",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@keram/constants": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

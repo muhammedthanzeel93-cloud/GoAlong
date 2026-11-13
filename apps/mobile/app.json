@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Kerala Tourism",
+    "slug": "keram-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#F8F7F1"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "gov.kerala.tourism.keram"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#145C43"
+      },
+      "package": "gov.kerala.tourism.keram"
+    }
+  }
+}
