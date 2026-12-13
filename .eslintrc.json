@@ -16,5 +16,5 @@
     "@typescript-eslint/no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
     "no-console": "off"
   },
-  "ignorePatterns": ["dist", ".next", "node_modules", "docs"]
+  "ignorePatterns": ["dist", "dist-test", ".next", "node_modules", "docs"]
 }

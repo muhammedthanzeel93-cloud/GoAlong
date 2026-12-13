@@ -1,0 +1,75 @@
+name: CI — Build, Typecheck, Lint & Test
+
+on:
+  pull_request:
+    branches: [main, development]
+  push:
+    branches: [main, development]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify Monorepo (Node 22 LTS)
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: Build shared workspace packages
+        run: npm run build:packages
+
+      - name: Typecheck all workspaces
+        run: npm run typecheck
+
+      - name: Lint workspace sources
+        run: npm run lint
+
+      - name: Build server production output
+        run: npm run build:server
+
+      - name: Run server unit & hardening test suite
+        run: npm test --workspace=@keram/server
+
+      - name: Run mobile unit & security test suite
+        run: npm test --workspace=@keram/mobile
+
+      - name: Build Next.js web, business, and admin apps
+        run: npm run build:web && npm run build:business && npm run build:admin
+
+  dependency-audit:
+    name: Dependency Vulnerability Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install lockfile dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Generate npm audit summary
+        run: |
+          npm audit --json > audit-report.json || true
+          node -e "const r = require('./audit-report.json'); console.log('Audit Summary:', JSON.stringify(r.metadata?.vulnerabilities ?? {}));"

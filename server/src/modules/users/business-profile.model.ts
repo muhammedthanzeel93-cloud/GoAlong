@@ -12,9 +12,13 @@ export interface IBusinessProfileDocument extends Document {
   accountId: Types.ObjectId;
   businessName: string;
   businessType: BusinessType;
-  businessAddress: IBusinessAddress;
+  businessAddress?: IBusinessAddress;
   contactNumber: string;
   verificationStatus: VerificationStatus;
+  verifiedAt?: Date | null;
+  reviewedAt?: Date | null;
+  reviewedBy?: Types.ObjectId | null;
+  rejectionReason?: string | null;
   documents: IBusinessDocument[];
   createdAt: Date;
   updatedAt: Date;
@@ -123,7 +127,7 @@ const BusinessProfileSchema = new Schema<IBusinessProfileDocument>(
     },
     businessAddress: {
       type: BusinessAddressSchema,
-      required: [true, 'Business address is required'],
+      required: false,
     },
     contactNumber: {
       type: String,
@@ -143,6 +147,25 @@ const BusinessProfileSchema = new Schema<IBusinessProfileDocument>(
       },
       default: VERIFICATION_STATUSES.PENDING,
       index: true,
+    },
+    verifiedAt: {
+      type: Date,
+      default: null,
+    },
+    reviewedAt: {
+      type: Date,
+      default: null,
+    },
+    reviewedBy: {
+      type: Schema.Types.ObjectId,
+      ref: 'Account',
+      default: null,
+    },
+    rejectionReason: {
+      type: String,
+      trim: true,
+      maxlength: [1000, 'Rejection reason cannot exceed 1000 characters'],
+      default: null,
     },
     documents: {
       type: [BusinessDocumentSchema],

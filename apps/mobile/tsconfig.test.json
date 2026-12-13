@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "noEmit": false,
+    "outDir": "./dist-test",
+    "rootDir": ".",
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": [
+    "src/config/**/*.ts",
+    "src/utils/**/*.ts",
+    "src/auth/**/*.ts",
+    "src/services/**/*.ts",
+    "src/state/**/*.ts",
+    "src/notifications/**/*.ts",
+    "src/screens/screen-state.helpers.ts",
+    "tests/**/*.ts"
+  ]
+}

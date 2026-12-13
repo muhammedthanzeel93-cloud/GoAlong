@@ -9,6 +9,8 @@ export interface ITouristProfileDocument extends Document {
   bio: string | null;
   phoneNumber: string | null;
   preferredLanguage: string;
+  followersCount: number;
+  followingCount: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -63,6 +65,16 @@ const TouristProfileSchema = new Schema<ITouristProfileDocument>(
       default: 'en',
       trim: true,
       maxlength: [10, 'Preferred language code cannot exceed 10 characters'],
+    },
+    followersCount: {
+      type: Number,
+      default: 0,
+      min: [0, 'Followers count cannot be negative'],
+    },
+    followingCount: {
+      type: Number,
+      default: 0,
+      min: [0, 'Following count cannot be negative'],
     },
   },
   {

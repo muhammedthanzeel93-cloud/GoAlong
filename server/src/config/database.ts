@@ -68,6 +68,9 @@ export class DatabaseManager {
     try {
       await mongoose.connect(uri, {
         serverSelectionTimeoutMS: 5000,
+        socketTimeoutMS: config.mongoPool.socketTimeoutMS,
+        maxPoolSize: config.mongoPool.maxPoolSize,
+        minPoolSize: config.mongoPool.minPoolSize,
         autoIndex: config.isDevelopment,
       });
       this.isConnected = true;

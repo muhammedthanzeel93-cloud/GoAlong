@@ -92,5 +92,11 @@ AccountSchema.pre('save', function (next) {
   next();
 });
 
+// Compound index for admin directory search and filtering
+AccountSchema.index(
+  { accountType: 1, status: 1, createdAt: -1 },
+  { name: 'idx_accounts_admin_listing' }
+);
+
 export const AccountModel: Model<IAccountDocument> =
   mongoose.models.Account || mongoose.model<IAccountDocument>('Account', AccountSchema);

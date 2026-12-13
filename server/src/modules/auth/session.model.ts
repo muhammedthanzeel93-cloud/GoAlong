@@ -1,12 +1,18 @@
+import { randomUUID } from 'crypto';
 import mongoose, { Schema, Document, Model, Types } from 'mongoose';
 import type { IDeviceInformation } from '@keram/shared-types';
 
 export interface ISessionDocument extends Document {
   accountId: Types.ObjectId;
+  familyId: string;
   refreshTokenHash: string;
+  replacedByHash?: string | null;
   deviceInformation: IDeviceInformation;
   expiresAt: Date;
   revokedAt: Date | null;
+  revocationReason?: string | null;
+  familyRevokedReason?: string | null;
+  lastUsedAt: Date;
   createdAt: Date;
   updatedAt: Date;
   isRevoked(): boolean;
@@ -30,6 +36,13 @@ const SessionSchema = new Schema<ISessionDocument>(
       required: [true, 'Account ID is required'],
       index: true,
     },
+    familyId: {
+      type: String,
+      required: [true, 'Session family ID is required'],
+      default: () => randomUUID(),
+      index: true,
+      trim: true,
+    },
     refreshTokenHash: {
       type: String,
       required: [true, 'Refresh token hash is required'],
@@ -39,6 +52,11 @@ const SessionSchema = new Schema<ISessionDocument>(
         validator: (value: string) => /^[a-f0-9]{64}$/i.test(value),
         message: 'Refresh token hash must be a valid 64-character SHA-256 hexadecimal string',
       },
+    },
+    replacedByHash: {
+      type: String,
+      default: null,
+      trim: true,
     },
     deviceInformation: {
       type: DeviceInformationSchema,
@@ -52,6 +70,20 @@ const SessionSchema = new Schema<ISessionDocument>(
     revokedAt: {
       type: Date,
       default: null,
+    },
+    revocationReason: {
+      type: String,
+      default: null,
+      trim: true,
+    },
+    familyRevokedReason: {
+      type: String,
+      default: null,
+      trim: true,
+    },
+    lastUsedAt: {
+      type: Date,
+      default: Date.now,
     },
   },
   {

@@ -112,26 +112,21 @@ This document provides the exhaustive specification for all 42 collections withi
 
 ---
 
-### 3. `businessProfiles`
-- **Purpose:** Commercial identity for tourism operators (hoteliers, homestay hosts, travel agencies, guides).
+### 3. `businessProfiles` (Updated in Day 19)
+- **Purpose:** Commercial identity for tourism partners (`TRAVEL_AGENCY`, `HOTEL`, `RESORT`, `HOMESTAY`, `RESTAURANT`, `OTHER`).
 - **Fields & BSON Types:**
   - `_id`: `ObjectId`
   - `accountId`: `ObjectId` (Required, Ref: `accounts`, Unique)
-  - `businessName`: `string` (Required, legal registered entity)
-  - `tradeName`: `string` (Required, consumer brand name)
-  - `businessType`: `string` (Required, `'HOTELIER' | 'HOMESTAY_HOST' | 'TRAVEL_AGENCY' | 'TOUR_GUIDE'`)
-  - `gstNumber`: `string | null`
-  - `panNumber`: `string | null`
-  - `localPanchayatRegistration`: `string | null`
-  - `verificationStatus`: `string` (`'UNSUBMITTED' | 'UNDER_REVIEW' | 'VERIFIED' | 'REJECTED' | 'REVOKED'`)
-  - `verifiedAt`: `date | null`
-  - `verifiedByAdminId`: `ObjectId | null` (Ref: `adminProfiles`)
-  - `rejectionReason`: `string | null`
-  - `bankDetailsEncrypted`: `object` (AES-256-GCM encrypted bank details for payout disbursement)
-    - `ciphertext`: `string`
-    - `iv`: `string`
-    - `tag`: `string`
-  - `operatingDistricts`: `array<string>`
+  - `businessName`: `string` (Required, legal registered entity, 2–100 chars)
+  - `businessType`: `string` (Required, `'TRAVEL_AGENCY' | 'HOTEL' | 'RESORT' | 'HOMESTAY' | 'RESTAURANT' | 'OTHER'`)
+  - `businessAddress`: `object | null` (`{ street, city, district, state, pincode }`)
+  - `contactNumber`: `string` (Required, E.164 format)
+  - `verificationStatus`: `string` (`'PENDING' | 'UNDER_REVIEW' | 'VERIFIED' | 'REJECTED'`, Default `'PENDING'`)
+  - `verifiedAt`: `date | null` (Timestamp when verified, synced atomically during agency review)
+  - `reviewedAt`: `date | null` (Timestamp of last admin review)
+  - `reviewedBy`: `ObjectId | null` (Ref: `accounts`, Admin reviewer account)
+  - `rejectionReason`: `string | null` (Optional explanation when `REJECTED`)
+  - `documents`: `array<object>` (`[{ documentType, storageKey, fileName, mimeType, uploadedAt }]`)
   - `createdAt`, `updatedAt`: `date`
 
 ---
@@ -340,17 +335,51 @@ This document provides the exhaustive specification for all 42 collections withi
 
 ## Domain 5: Travel Agencies & Packages
 
-### 22. `agencies`
-- **Purpose:** Travel agency profile and accreditation details.
-- **Fields:** `_id`, `businessProfileId` (Ref: `businessProfiles`), `licenseNumber`, `agencyType` (`'INBOUND' | 'OUTBOUND' | 'LOCAL_EXPERIENCE'`), `operatingSinceYear` (int), `languagesSupported` (`array<string>`), `logoUrl`, `ratingStats`.
+### 22. `agencies` (Implemented in Day 19)
+- **Purpose:** Dedicated domain profile for verified/pending `TRAVEL_AGENCY` businesses.
+- **Fields & BSON Types:**
+  - `_id`: `ObjectId` (Primary Key)
+  - `accountId`: `ObjectId` (Required, Ref: `accounts`, Unique)
+  - `businessProfileId`: `ObjectId` (Required, Ref: `businessProfiles`, Unique)
+  - `agencyName`: `string` (Required, 2–120 chars)
+  - `registrationNumber`: `string` (Required, uppercase trimmed, 3–50 chars, Unique)
+  - `businessCategory`: `string` (Required, `'INBOUND' | 'OUTBOUND' | 'DOMESTIC' | 'LOCAL_EXPERIENCE' | 'ECO_TOURISM' | 'FULL_SERVICE'`)
+  - `description`: `string` (Required, 10–2000 chars)
+  - `contactEmail`: `string` (Required, lowercase trimmed email)
+  - `contactPhone`: `string` (Required, E.164 format)
+  - `website`: `string | null` (Optional HTTP/HTTPS URL)
+  - `address`: `string` (Required, 5–300 chars)
+  - `district`: `string` (Required, Kerala 14 Districts enum)
+  - `state`: `string` (Default: `'Kerala'`)
+  - `pincode`: `string` (Required, 6-digit Indian PIN)
+  - `logoMediaId`: `ObjectId | null` (Optional Ref: `media`)
+  - `verificationStatus`: `string` (Required, `'PENDING' | 'UNDER_REVIEW' | 'VERIFIED' | 'REJECTED'`, Default `'PENDING'`)
+  - `verifiedAt`: `date | null`
+  - `reviewedAt`: `date | null`
+  - `reviewedBy`: `ObjectId | null` (Ref: `accounts`)
+  - `rejectionReason`: `string | null`
+  - `documentsCount`: `int` (Default: 0, non-negative)
+  - `createdAt`, `updatedAt`: `date`
 
-### 23. `agencyDocuments`
-- **Purpose:** Legal licenses, insurances, and accreditations.
-- **Fields:** `_id`, `agencyId` (Ref: `agencies`), `docType`, `fileUrl`, `validUntil`, `verificationStatus`.
+### 23. `agencyDocuments` (Implemented in Day 19)
+- **Purpose:** Private verification proof document metadata & internal storage references stored separately from public agency profiles.
+- **Fields & BSON Types:**
+  - `_id`: `ObjectId` (Primary Key)
+  - `agencyId`: `ObjectId` (Required, Ref: `agencies`, Indexed)
+  - `accountId`: `ObjectId` (Required, Ref: `accounts`, Indexed — direct ownership binding)
+  - `documentType`: `string` (`'BUSINESS_REGISTRATION_CERTIFICATE' | 'GST_CERTIFICATE' | 'TOURISM_DEPARTMENT_REGISTRATION' | 'OTHER_SUPPORTING_DOCUMENT'`)
+  - `fileName`: `string` (Sanitized filename, max 255 chars)
+  - `mimeType`: `string` (Allowlist: `'application/pdf' | 'image/jpeg' | 'image/png' | 'image/webp'`)
+  - `fileSizeBytes`: `int` (`1` to `5,242,880` bytes)
+  - `storageKey`: `string` (Required, `select: false`, server-generated UUID path — omitted from API responses & audit logs)
+  - `storageProvider`: `string` (`'NONE' | 'LOCAL' | 'S3' | 'TEST_STORAGE'`, `select: false`, Default `'NONE'`)
+  - `uploadStatus`: `string` (`'METADATA_REGISTERED' | 'STORED'`, Default `'METADATA_REGISTERED'`)
+  - `checksumSha256`: `string | null` (64-hex SHA-256 digest of inspected signature/file buffer)
+  - `createdAt`, `updatedAt`: `date`
 
 ### 24. `travelPackages`
-- **Purpose:** Curated tour itineraries across Kerala.
-- **Fields:** `_id`, `agencyId` (Ref: `agencies`), `title`, `slug`, `districtsCovered` (`array<string>`), `durationDays` (int), `durationNights` (int), `itinerary` (`array<object>`), `inclusions` (`array<string>`), `exclusions` (`array<string>`), `basePricePerPerson` (double), `isResponsibleTourismCertified` (bool), `status`.
+- **Purpose:** Verified travel agency curated tour packages with multi-day itineraries, pricing, destination links, media references, and moderation lifecycle (Day 20).
+- **Fields:** `_id`, `agencyId` (Ref: `agencies`), `createdBy` (Ref: `accounts`), `updatedBy` (Ref: `accounts`), `title`, `slug` (Unique), `shortDescription`, `description`, `packageCategory` (`PACKAGE_CATEGORIES`), `tags` (`array<string>`), `destinationIds` (`array<ObjectId>`, Ref: `destinations`), `districts` (`array<KeralaDistrict>`, server-derived), `startLocation`, `endLocation`, `itinerary` (`array<{ dayNumber, title, description, activities, destinationId, estimatedDuration }>`), `durationDays` (int 1–30), `durationNights` (int 0–30, `<= durationDays`), `inclusions` (`array<string>`), `exclusions` (`array<string>`), `importantInformation`, `cancellationPolicy`, `currency` (`'INR'`), `basePrice` (double), `childPrice` (double | null), `groupPricing` (`{ minGroupSize, maxGroupSize, pricePerPerson } | null`), `pricingUnit` (`PACKAGE_PRICING_UNITS`), `coverMediaId` (Ref: `media`), `galleryMediaIds` (`array<ObjectId>`, Ref: `media`), `status` (`PACKAGE_STATUSES`), `submittedAt`, `publishedAt`, `reviewedAt`, `reviewedBy` (Ref: `accounts`), `rejectionReason`, `deletedAt`, `createdAt`, `updatedAt`.
 
 ### 25. `packageSchedules`
 - **Purpose:** Specific batch dates and available seat inventory.
@@ -364,76 +393,75 @@ This document provides the exhaustive specification for all 42 collections withi
 
 ## Domain 6: Accommodation (Stays & Room Inventory)
 
-### 27. `properties`
-- **Purpose:** Physical property (Resort, Homestay, Heritage Palace, Houseboat).
+### 27. `properties` (Implemented in Day 21)
+- **Purpose:** Verified accommodation property listings (`HOTEL`, `RESORT`, `HOMESTAY`, `VILLA`, `GUESTHOUSE`, `HOSTEL`, `OTHER`).
 - **Fields & BSON Types:**
   - `_id`: `ObjectId`
-  - `businessProfileId`: `ObjectId` (Required, Ref: `businessProfiles`)
-  - `name`: `string` (Required)
-  - `propertyType`: `string` (`'RESORT' | 'HOTEL' | 'HOMESTAY' | 'HOUSEBOAT' | 'TREEHOUSE' | 'ECO_CAMP'`)
-  - `district`: `string` (Enum of 14 Kerala districts)
-  - `panchayatOrMunicipality`: `string`
-  - `address`: `object`
-    - `street`: `string`
-    - `city`: `string`
-    - `pincode`: `string`
-  - `location`: `object` (GeoJSON Point: `[longitude, latitude]`)
-  - `checkInTime`: `string` (e.g. `'14:00'`)
-  - `checkOutTime`: `string` (e.g. `'11:00'`)
-  - `hourlyBookingSupported`: `bool` (Default: false)
-  - `hourlySlotDurations`: `array<int>` (`[3, 6, 12]`)
-  - `responsibleTourismClassification`: `string` (`'DIAMOND' | 'GOLD' | 'SILVER' | 'STANDARD' | 'NONE'`)
-  - `ratingStats`: `{ average: double, count: int }`
-  - `coverImageUrl`: `string`
-  - `images`: `array<string>`
-  - `status`: `string` (`'ACTIVE' | 'INACTIVE' | 'MAINTENANCE'`)
+  - `businessProfileId`: `ObjectId` (Required, Ref: `businessprofiles`)
+  - `accountId`: `ObjectId` (Required, Ref: `accounts`)
+  - `createdBy`, `updatedBy`: `ObjectId` (Required, Ref: `accounts`)
+  - `name`: `string` (Required, 3–140 chars)
+  - `slug`: `string` (Required, lowercase unique)
+  - `propertyType`: `string` (`PROPERTY_TYPES`)
+  - `shortDescription`: `string` (Required, 15–300 chars)
+  - `description`: `string` (Required, 30–5000 chars)
+  - `address`: `string` (Required, 5–300 chars)
+  - `district`: `string` (`KERALA_DISTRICTS`)
+  - `city`: `string` (Required, 2–100 chars)
+  - `state`: `string` (Default `'Kerala'`)
+  - `postalCode`: `string` (Required, 6-digit Indian PIN)
+  - `location`: `object` (GeoJSON `{ type: 'Point', coordinates: [longitude, latitude] }`)
+  - `contactPhone`: `string` (E.164 format)
+  - `contactEmail`: `string` (lowercase email)
+  - `website`: `string | null` (HTTP/HTTPS URL)
+  - `facilities`: `array<string>` (`PROPERTY_FACILITIES`, unique, max 18)
+  - `coverMediaId`: `ObjectId` (Required, Ref: `media`)
+  - `galleryMediaIds`: `array<ObjectId>` (Ref: `media`, unique, max 15)
+  - `status`: `string` (`'DRAFT' | 'PENDING_REVIEW' | 'PUBLISHED' | 'REJECTED' | 'ARCHIVED'`, Default `'DRAFT'`)
+  - `submittedAt`, `publishedAt`, `reviewedAt`, `deletedAt`: `date | null`
+  - `reviewedBy`: `ObjectId | null` (Ref: `accounts`)
+  - `rejectionReason`: `string | null`
   - `createdAt`, `updatedAt`: `date`
 
 ### 28. `propertyDocuments`
 - **Purpose:** Homestay classification certificates, pollution control permits, local body licenses.
 - **Fields:** `_id`, `propertyId` (Ref: `properties`), `docType`, `fileUrl`, `validUntil`, `verificationStatus`.
 
-### 29. `rooms`
-- **Purpose:** Room types within a property.
+### 29. `rooms` (Implemented in Day 22)
+- **Purpose:** Room types within an accommodation property (`STANDARD`, `DELUXE`, `SUITE`, `VILLA`, `DORMITORY`, `COTTAGE`, `FAMILY_ROOM`, `OTHER`).
 - **Fields & BSON Types:**
   - `_id`: `ObjectId`
   - `propertyId`: `ObjectId` (Required, Ref: `properties`)
-  - `name`: `string` (e.g. `'Deluxe Backwater View Suite'`)
-  - `roomType`: `string` (`'STANDARD' | 'DELUXE' | 'SUITE' | 'VILLA' | 'DORM'`)
-  - `totalInventory`: `int` (Total physical rooms of this type)
-  - `maxAdults`: `int`
-  - `maxChildren`: `int`
-  - `bedConfiguration`: `string`
-  - `amenities`: `array<string>`
-  - `images`: `array<string>`
-  - `baseDailyRate`: `double` (In INR)
-  - `hourlyRates`: `object`
-    - `slot3h`: `double | null`
-    - `slot6h`: `double | null`
-    - `slot12h`: `double | null`
-  - `isActive`: `bool` (Default: true)
+  - `businessProfileId`: `ObjectId` (Required, Ref: `businessprofiles`)
+  - `accountId`, `createdBy`, `updatedBy`: `ObjectId` (Required, Ref: `accounts`)
+  - `name`: `string` (3–120 chars), `slug`: `string` (Unique per `propertyId`), `description`: `string` (20–4000 chars)
+  - `roomCategory`: `string` (`ROOM_CATEGORIES`)
+  - `maxAdults`: `int` (`1–20`), `maxChildren`: `int` (`0–20`), `maxOccupancy`: `int` (`maxAdults <= maxOccupancy <= maxAdults + maxChildren`)
+  - `bedConfiguration`: `string`, `bedCount`: `int`, `roomSize`: `number`, `roomSizeUnit`: `'SQ_FT' | 'SQ_M'`
+  - `facilities`: `array<string>` (`ROOM_FACILITIES`, unique, max 12)
+  - `basePricePaise`: `int` (Integer paise `>= 0` — zero float math), `currency`: `'INR'`, `pricingUnit`: `'PER_NIGHT' | 'PER_BED' | 'PER_PERSON'`
+  - `coverMediaId`: `ObjectId | null` (Ref: `media`), `galleryMediaIds`: `array<ObjectId>` (Ref: `media`, max 15)
+  - `status`: `'ACTIVE' | 'INACTIVE' | 'ARCHIVED'`, `deletedAt`: `date | null`
   - `createdAt`, `updatedAt`: `date`
 
 ### 30. `roomRates`
-- **Purpose:** Seasonal, weekend, and festival price overrides.
+- **Purpose:** Future seasonal, weekend, and festival price overrides (deferred past Day 22).
 - **Fields:** `_id`, `roomId` (Ref: `rooms`), `propertyId` (Ref: `properties`), `date` (`string`, `'YYYY-MM-DD'`), `dailyRate` (`double`), `hourlyRatesOverride` (`object | null`), `minStayNights` (`int`).
 
-### 31. `roomInventory`
-- **Purpose:** Daily atomic availability buckets per room type per date.
+### 31. `roomInventory` (Implemented in Day 22)
+- **Purpose:** Daily atomic quantity availability buckets per `(roomTypeId, date)` in `Asia/Kolkata`.
 - **Fields & BSON Types:**
   - `_id`: `ObjectId`
-  - `propertyId`: `ObjectId` (Ref: `properties`)
-  - `roomId`: `ObjectId` (Ref: `rooms`)
-  - `date`: `string` (Format: `'YYYY-MM-DD'` in Asia/Kolkata timezone)
-  - `totalPhysical`: `int`
-  - `reservedDailyCount`: `int` (Rooms booked for full night stay)
-  - `heldCount`: `int` (Rooms temporarily locked by active checkout holds)
-  - `hourlyAllocations`: `array<object>` (Allocated intraday slots)
-    - `bookingId`: `ObjectId`
-    - `slotStartHour`: `int` (e.g. 9 for 09:00 IST)
-    - `slotEndHour`: `int` (e.g. 15 for 15:00 IST)
-  - `isBlockedByOwner`: `bool`
-  - `updatedAt`: `date`
+  - `propertyId`: `ObjectId` (Required, Ref: `properties`)
+  - `roomTypeId`: `ObjectId` (Required, Ref: `rooms`)
+  - `businessProfileId`: `ObjectId` (Required, Ref: `businessprofiles`)
+  - `date`: `date` (Normalized UTC midnight representing `Asia/Kolkata` calendar date)
+  - `totalUnits`: `int` (`1–500`)
+  - `availableUnits`: `int` (`>= 0`)
+  - `blockedUnits`: `int` (`>= 0`)
+  - `maintenanceUnits`: `int` (`>= 0`)
+  - **Invariant:** `availableUnits + blockedUnits + maintenanceUnits <= totalUnits`
+  - `createdAt`, `updatedAt`: `date`
 - **Validation:** Compound unique index on `{ roomId: 1, date: 1 }`.
 
 ### 32. `propertyFacilities` & 33. `propertyMenus`
@@ -549,8 +577,32 @@ This document provides the exhaustive specification for all 42 collections withi
 
 ## Domain 8: Platform Governance, Moderation & Auditing
 
+### 43. `reports` (Implemented in Day 18)
+- **Purpose:** Centralized user reporting and trust & safety violation flagging across destinations, social posts, comments, and accounts.
+- **Fields & BSON Types:**
+  - `_id`: `ObjectId` (Primary Key)
+  - `reporterId`: `ObjectId` (Required, Ref: `accounts`)
+  - `targetType`: `string` (Required, Enum: `'DESTINATION'`, `'POST'`, `'COMMENT'`, `'ACCOUNT'`)
+  - `targetId`: `ObjectId` (Required, reference to target entity document)
+  - `reason`: `string` (Required, Enum: `'SPAM'`, `'HARASSMENT'`, `'INAPPROPRIATE_CONTENT'`, `'FALSE_INFORMATION'`, `'COPYRIGHT_VIOLATION'`, `'OTHER'`)
+  - `description`: `string | null` (Optional, required if reason is `'OTHER'`, length 5–1000)
+  - `status`: `string` (Required, Enum: `'PENDING'`, `'UNDER_REVIEW'`, `'RESOLVED'`, `'DISMISSED'`, Default: `'PENDING'`)
+  - `moderatorNotes`: `string | null` (Optional, notes entered by reviewing administrator)
+  - `resolvedBy`: `ObjectId | null` (Optional, Ref: `accounts`, administrator who reviewed/resolved)
+  - `resolvedAt`: `date | null` (Optional, timestamp when resolved or dismissed)
+  - `createdAt`: `date` (Auto-generated)
+  - `updatedAt`: `date` (Auto-generated)
+- **Validation Rules:**
+  - Self-reporting is strictly forbidden (`reporterId !== targetOwnerId`).
+  - Active duplicate report prevention: Partial unique index blocks simultaneous pending/under-review reports by the same user against the same target.
+- **Indexes:**
+  - Compound partial unique: `{ reporterId: 1, targetType: 1, targetId: 1 }` where `status in ['PENDING', 'UNDER_REVIEW']`.
+  - Target lookup: `{ targetType: 1, targetId: 1, status: 1 }`.
+  - Reporter history: `{ reporterId: 1, createdAt: -1 }`.
+  - Admin moderation queue: `{ status: 1, createdAt: -1 }`.
+
 - **`reviews`:** Verified guest ratings across cleanliness, eco-friendliness, hospitality, and value, with host reply capability.
-- **`reports` & `blocks`:** Trust & Safety violation flags and user blocking graph.
+- **`blocks`:** User blocking graph preventing direct interaction.
 - **`notifications`:** User notification mailbox (push and in-app).
 - **`media`:** Central registry of all uploaded files (S3 / Cloudinary keys, MIME types, file sizes, SHA-256 hashes).
 - **`auditLogs`:** Immutable administrative audit logs capturing admin actions, status overrides, and verification approvals.

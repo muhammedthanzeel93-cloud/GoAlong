@@ -1,0 +1,37 @@
+import { DESIGN_TOKENS } from '@keram/constants';
+
+export const THEME = {
+  colors: {
+    primary: DESIGN_TOKENS.COLORS.PRIMARY_FOREST_GREEN,
+    primaryDark: DESIGN_TOKENS.COLORS.PRIMARY_HOVER,
+    primaryPressed: DESIGN_TOKENS.COLORS.PRIMARY_ACTIVE,
+    secondary: DESIGN_TOKENS.COLORS.SECONDARY_NATURE_GREEN,
+    secondarySoft: DESIGN_TOKENS.COLORS.SECONDARY_LIGHT,
+    background: DESIGN_TOKENS.COLORS.SURFACE_WARM_CREAM,
+    surface: DESIGN_TOKENS.COLORS.SURFACE_WHITE,
+    surfaceMuted: DESIGN_TOKENS.COLORS.SURFACE_DIM,
+    accent: DESIGN_TOKENS.COLORS.ACCENT_SUNSET_VISUAL,
+    accentText: DESIGN_TOKENS.COLORS.ACCENT_SUNSET_TEXT,
+    textPrimary: DESIGN_TOKENS.COLORS.TEXT_DEEP_CHARCOAL,
+    textSecondary: DESIGN_TOKENS.COLORS.TEXT_SECONDARY,
+    textMuted: DESIGN_TOKENS.COLORS.TEXT_MUTED,
+    error: DESIGN_TOKENS.COLORS.SEMANTIC_ERROR,
+    warning: DESIGN_TOKENS.COLORS.SEMANTIC_WARNING,
+    success: DESIGN_TOKENS.COLORS.SEMANTIC_SUCCESS,
+    info: DESIGN_TOKENS.COLORS.SEMANTIC_INFO,
+    border: '#DDD8C8',
+  },
+  spacing: {
+    xs: 4,
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 24,
+  },
+  radii: {
+    sm: 8,
+    md: 12,
+    lg: 16,
+    full: 9999,
+  },
+} as const;

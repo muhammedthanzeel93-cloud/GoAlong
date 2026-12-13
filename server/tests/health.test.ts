@@ -11,9 +11,9 @@ describe('Task 7 & 8: Health Endpoint (GET /api/v1/health)', () => {
     const app = createApp();
     server = http.createServer(app);
     await new Promise<void>((resolve) => {
-      server.listen(0, () => {
+      server.listen(0, '127.0.0.1', () => {
         const address = server.address() as { port: number };
-        baseUrl = `http://localhost:${address.port}`;
+        baseUrl = `http://127.0.0.1:${address.port}`;
         resolve();
       });
     });

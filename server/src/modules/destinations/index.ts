@@ -1,4 +1,7 @@
 export * from './destinations.types.js';
+export * from './destination.model.js';
+export * from './destination-category.model.js';
+export * from './destination-submission.model.js';
 export * from './destinations.model.js';
 export * from './destinations.validation.js';
 export * from './destinations.repository.js';

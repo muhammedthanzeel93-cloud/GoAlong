@@ -58,12 +58,20 @@ This document establishes the comprehensive indexing matrix for the **Kerala Tou
 | **`conversationMembers`**| `{ conversationId: 1, accountId: 1 }` | **Unique Compound** | Membership verification & access control |
 | | `{ accountId: 1, unreadCount: -1 }` | Compound | User active inbox with unread badges |
 | **`messages`** | `{ conversationId: 1, createdAt: -1 }` | Compound | Cursor pagination for chat history |
-| **`properties`** | `{ location: '2dsphere' }` | **2dsphere** | Map-based hotel/homestay discovery within radius |
-| | `{ district: 1, propertyType: 1, status: 1 }`| Compound | Property listing faceted filters |
-| | `{ hourlyBookingSupported: 1, status: 1 }`| Compound | Stays supporting hourly/short transit bookings |
-| **`rooms`** | `{ propertyId: 1, isActive: 1 }` | Compound | Room selection list on property detail screen |
-| **`roomRates`** | `{ roomId: 1, date: 1 }` | **Unique Compound** | Dynamic rate lookup for specific date |
-| **`roomInventory`** | `{ roomId: 1, date: 1 }` | **Unique Compound** | Daily atomic availability tracking & CAS locks |
+| **`properties`** | `{ slug: 1 }` | **Unique** (`idx_properties_slug_unique`) | Canonical public property slug lookup |
+| | `{ businessProfileId: 1, deletedAt: 1, status: 1, createdAt: -1 }` | Compound ESR (`idx_properties_business_status_created`) | Business owner dashboard listing & status filtering |
+| | `{ status: 1, deletedAt: 1, publishedAt: -1 }` | Compound ESR (`idx_properties_public_newest`) | Default public property listing sorted newest-first |
+| | `{ status: 1, deletedAt: 1, district: 1, propertyType: 1, publishedAt: -1 }` | Compound ESR (`idx_properties_public_district_type`) | District + accommodation type public faceted filter |
+| | `{ status: 1, deletedAt: 1, propertyType: 1, publishedAt: -1 }` | Compound ESR (`idx_properties_public_type`) | Accommodation type filter across Kerala |
+| | `{ status: 1, deletedAt: 1, facilities: 1, publishedAt: -1 }` | Compound ESR + Multikey (`idx_properties_public_facilities`) | Facility-filtered public property discovery |
+| | `{ location: '2dsphere' }` | **2dsphere** (`idx_properties_location_2dsphere`) | Bounded `$geoNear` proximity discovery (`GET /api/v1/properties/nearby`) |
+| **`rooms`** | `{ propertyId: 1, slug: 1 }` | **Unique** (`idx_rooms_property_slug_unique`) | Unique room slug per property |
+| | `{ propertyId: 1, deletedAt: 1, status: 1, createdAt: -1 }` | Compound ESR (`idx_rooms_property_status_created`) | Public & business property room listings |
+| | `{ businessProfileId: 1, deletedAt: 1, status: 1, createdAt: -1 }` | Compound ESR (`idx_rooms_business_status_created`) | Business owner cross-property room queries |
+| **`roomRates`** | `{ roomId: 1, date: 1 }` | **Unique Compound** | Dynamic rate lookup for specific date (future task) |
+| **`roomInventory`** | `{ roomTypeId: 1, date: 1 }` | **Unique Compound** (`idx_inventory_room_date_unique`) | Daily atomic availability tracking, upserts & calendar range scans |
+| | `{ propertyId: 1, date: 1, roomTypeId: 1 }` | Compound ESR (`idx_inventory_property_date`) | Public availability aggregation & date-range calendar queries |
+| | `{ businessProfileId: 1, date: 1 }` | Compound ESR (`idx_inventory_business_date`) | Owner-scoped inventory audit & operational views |
 | **`inventoryHolds`**| `{ holdToken: 1 }` | Unique | Validating checkout session during payment |
 | | `{ expiresAt: 1 }` | **TTL Index** | Auto-releases abandoned room holds after 15 min |
 | | `{ roomId: 1, status: 1 }` | Compound | Counting active holds during booking contention |
@@ -78,6 +86,26 @@ This document establishes the comprehensive indexing matrix for the **Kerala Tou
 | **`financialLedger`**| `{ transactionId: 1, entryType: 1 }`| Compound | Double-entry balance reconciliation |
 | | `{ bookingId: 1 }` | Secondary | P&L per booking audit |
 | **`auditLogs`** | `{ targetCollection: 1, targetDocumentId: 1, timestamp: -1 }`| Compound | Audit history inspection for regulatory compliance |
+| **`reports`** | `{ reporterId: 1, targetType: 1, targetId: 1 }` | Compound, Unique, Partial | Active report deduplication: `{ status: { $in: ['PENDING', 'UNDER_REVIEW'] } }` |
+| | `{ targetType: 1, targetId: 1, status: 1 }` | Compound | Fast resolution / review lookup for target entities |
+| | `{ reporterId: 1, createdAt: -1 }` | Compound | Tourist personal report history view |
+| | `{ status: 1, createdAt: -1 }` | Compound | Central admin moderation report triage queue |
+| **`agencies`** | `{ accountId: 1 }` | Unique | One agency profile per business account |
+| | `{ businessProfileId: 1 }` | Unique | 1-to-1 agency linkage with business profile |
+| | `{ registrationNumber: 1 }` | Unique | Prevent duplicate official agency license registrations |
+| | `{ verificationStatus: 1, createdAt: -1 }` | Compound | Admin agency verification triage queue |
+| | `{ district: 1, verificationStatus: 1, createdAt: -1 }` | Compound | District-scoped verification filtering |
+| | `{ businessCategory: 1, verificationStatus: 1, createdAt: -1 }` | Compound | Category-scoped admin directory lookup |
+| **`agencyDocuments`** | `{ agencyId: 1, createdAt: -1 }` | Compound | Ordered retrieval of agency verification attachments |
+| | `{ accountId: 1, agencyId: 1, createdAt: -1 }` | Compound | Owner-scoped BOLA-safe verification document lookup & deletion |
+| **`travelPackages`** | `{ slug: 1 }` | Unique (`idx_packages_slug_unique`) | Canonical public package slug resolution |
+| | `{ agencyId: 1, deletedAt: 1, status: 1, createdAt: -1 }` | Compound ESR (`idx_packages_agency_status_created`) | Agency owner dashboard listing & status filtering |
+| | `{ status: 1, deletedAt: 1, publishedAt: -1 }` | Compound ESR (`idx_packages_public_newest`) | Default public package discovery sorted by newest |
+| | `{ status: 1, deletedAt: 1, packageCategory: 1, publishedAt: -1 }` | Compound ESR (`idx_packages_public_category`) | Public category-filtered discovery |
+| | `{ status: 1, deletedAt: 1, districts: 1, publishedAt: -1 }` | Compound ESR + Multikey (`idx_packages_public_districts`) | Public Kerala district discovery |
+| | `{ status: 1, deletedAt: 1, destinationIds: 1, publishedAt: -1 }` | Compound ESR + Multikey (`idx_packages_public_destinations`) | Destination-linked public package discovery |
+| | `{ status: 1, deletedAt: 1, basePrice: 1, publishedAt: -1 }` | Compound ESR (`idx_packages_public_price`) | Public price-range filtering & price sorting |
+| | `{ status: 1, deletedAt: 1, durationDays: 1, publishedAt: -1 }` | Compound ESR (`idx_packages_public_duration`) | Public duration-range filtering & duration sorting |
 
 ---
 

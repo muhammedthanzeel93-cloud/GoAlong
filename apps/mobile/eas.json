@@ -1,0 +1,36 @@
+{
+  "cli": {
+    "version": ">= 10.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_APP_NAME": "Kerala Tourism (Dev)",
+        "EXPO_PUBLIC_API_URL": "http://localhost:5000/api/v1"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_APP_NAME": "Kerala Tourism (Staging)",
+        "EXPO_PUBLIC_API_URL": "https://api.staging.example.com/api/v1"
+      }
+    },
+    "production": {
+      "autoIncrement": false,
+      "env": {
+        "EXPO_PUBLIC_APP_NAME": "Kerala Tourism",
+        "EXPO_PUBLIC_API_URL": "https://api.example.com/api/v1"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

@@ -48,6 +48,48 @@ export const EnvSchema = z
     JWT_ISSUER: z.string().default('keram-auth-service'),
     JWT_AUDIENCE: z.string().default('keram-platform'),
     REFRESH_TOKEN_EXPIRES_IN_DAYS: z.coerce.number().int().positive().default(7),
+    INVENTORY_HOLD_TTL_SECONDS: z.coerce.number().int().min(60).max(3600).default(900),
+    RAZORPAY_KEY_ID: z.string().trim().optional(),
+    RAZORPAY_KEY_SECRET: z.string().trim().optional(),
+    RAZORPAY_WEBHOOK_SECRET: z.string().trim().optional(),
+    PAYMENT_PROVIDER_BASE_URL: z
+      .string()
+      .url()
+      .default('https://api.razorpay.com/v1'),
+    FIREBASE_PROJECT_ID: z.string().trim().optional(),
+    FIREBASE_CLIENT_EMAIL: z.string().trim().optional(),
+    FIREBASE_PRIVATE_KEY: z.string().optional(),
+    FIREBASE_SERVICE_ACCOUNT_PATH: z.string().trim().optional(),
+    TRUST_PROXY: z
+      .string()
+      .trim()
+      .default('false')
+      .refine(
+        (val) => val.toLowerCase() !== 'true',
+        'TRUST_PROXY must not be unconstrained "true"; set a hop count (e.g. "1") or explicit proxy/subnet list'
+      ),
+    MONGO_MAX_POOL_SIZE: z.coerce.number().int().min(5).max(100).default(20),
+    MONGO_MIN_POOL_SIZE: z.coerce.number().int().min(0).max(20).default(2),
+    MONGO_SOCKET_TIMEOUT_MS: z.coerce.number().int().min(5000).max(120000).default(30000),
+    REDIS_URL: z
+      .string()
+      .trim()
+      .optional()
+      .refine(
+        (val) => !val || val.startsWith('redis://') || val.startsWith('rediss://'),
+        'REDIS_URL must start with redis:// or rediss://'
+      ),
+    LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).optional(),
+    LOG_FORMAT: z.enum(['json', 'pretty']).optional(),
+    SENTRY_DSN: z
+      .string()
+      .trim()
+      .optional()
+      .refine(
+        (val) => !val || /^https?:\/\/.+/.test(val),
+        'SENTRY_DSN must be a valid HTTP(S) URL'
+      ),
+    SENTRY_ENVIRONMENT: z.string().trim().optional(),
   })
   .refine(
     (data) => {
@@ -71,6 +113,34 @@ export const EnvSchema = z
       message: 'JWT_ACCESS_SECRET must be explicitly configured as 64 hexadecimal characters (256 bits) in production',
       path: ['JWT_ACCESS_SECRET'],
     }
+  )
+  .refine(
+    (data) => {
+      if (data.NODE_ENV !== 'production') return true;
+      const placeholders = [
+        data.RAZORPAY_KEY_ID,
+        data.RAZORPAY_KEY_SECRET,
+        data.RAZORPAY_WEBHOOK_SECRET,
+      ];
+      return !placeholders.some((val) => Boolean(val && val.includes('placeholder')));
+    },
+    {
+      message: 'Razorpay placeholder secrets must not be used in production environment',
+      path: ['RAZORPAY_KEY_SECRET'],
+    }
+  )
+  .refine(
+    (data) => {
+      if (data.NODE_ENV !== 'production') return true;
+      const fbValues = [data.FIREBASE_PROJECT_ID, data.FIREBASE_CLIENT_EMAIL, data.FIREBASE_PRIVATE_KEY];
+      return !fbValues.some((val) =>
+        Boolean(val && (val.includes('placeholder') || val.includes('YOUR_DEVELOPMENT_PRIVATE_KEY')))
+      );
+    },
+    {
+      message: 'Firebase placeholder credentials must not be used in production environment',
+      path: ['FIREBASE_PRIVATE_KEY'],
+    }
   );
 
 export type RawEnv = z.infer<typeof EnvSchema>;
@@ -91,7 +161,44 @@ export interface AppConfig {
     audience: string;
     refreshExpiresInDays: number;
   };
+  bookingHoldTtlSeconds: number;
+  razorpay: {
+    keyId: string | undefined;
+    keySecret: string | undefined;
+    webhookSecret: string | undefined;
+    baseUrl: string;
+  };
+  firebase: {
+    projectId: string | undefined;
+    clientEmail: string | undefined;
+    privateKey: string | undefined;
+    serviceAccountPath: string | undefined;
+  };
+  trustProxy: boolean | number | string;
+  mongoPool: {
+    maxPoolSize: number;
+    minPoolSize: number;
+    socketTimeoutMS: number;
+  };
+  redisUrl: string | undefined;
+  observability: {
+    logLevel: 'debug' | 'info' | 'warn' | 'error';
+    logFormat: 'json' | 'pretty';
+    sentryDsn: string | undefined;
+    sentryEnvironment: string;
+  };
 }
+
+const parseTrustProxy = (raw: string): boolean | number | string => {
+  const normalized = raw.trim();
+  if (normalized === '' || normalized.toLowerCase() === 'false' || normalized === '0') {
+    return false;
+  }
+  if (/^\d+$/.test(normalized)) {
+    return Number.parseInt(normalized, 10);
+  }
+  return normalized;
+};
 
 export const validateEnv = (envInput: Record<string, unknown> = process.env): AppConfig => {
   const result = EnvSchema.safeParse(envInput);
@@ -113,6 +220,24 @@ export const validateEnv = (envInput: Record<string, unknown> = process.env): Ap
     JWT_ISSUER,
     JWT_AUDIENCE,
     REFRESH_TOKEN_EXPIRES_IN_DAYS,
+    INVENTORY_HOLD_TTL_SECONDS,
+    RAZORPAY_KEY_ID,
+    RAZORPAY_KEY_SECRET,
+    RAZORPAY_WEBHOOK_SECRET,
+    PAYMENT_PROVIDER_BASE_URL,
+    FIREBASE_PROJECT_ID,
+    FIREBASE_CLIENT_EMAIL,
+    FIREBASE_PRIVATE_KEY,
+    FIREBASE_SERVICE_ACCOUNT_PATH,
+    TRUST_PROXY,
+    MONGO_MAX_POOL_SIZE,
+    MONGO_MIN_POOL_SIZE,
+    MONGO_SOCKET_TIMEOUT_MS,
+    REDIS_URL,
+    LOG_LEVEL,
+    LOG_FORMAT,
+    SENTRY_DSN,
+    SENTRY_ENVIRONMENT,
   } = result.data;
   const resolvedMongoUrl = MONGO_URL || 'mongodb://localhost:27017/keram_tourism_db';
   const resolvedJwtAccessSecret = JWT_ACCESS_SECRET ?? 'development-insecure-jwt-access-secret-32-chars-long!';
@@ -141,6 +266,34 @@ export const validateEnv = (envInput: Record<string, unknown> = process.env): Ap
       issuer: JWT_ISSUER,
       audience: JWT_AUDIENCE,
       refreshExpiresInDays: REFRESH_TOKEN_EXPIRES_IN_DAYS,
+    },
+    bookingHoldTtlSeconds: INVENTORY_HOLD_TTL_SECONDS,
+    razorpay: {
+      keyId: RAZORPAY_KEY_ID || undefined,
+      keySecret: RAZORPAY_KEY_SECRET || undefined,
+      webhookSecret: RAZORPAY_WEBHOOK_SECRET || undefined,
+      baseUrl: PAYMENT_PROVIDER_BASE_URL,
+    },
+    firebase: {
+      projectId: FIREBASE_PROJECT_ID || undefined,
+      clientEmail: FIREBASE_CLIENT_EMAIL || undefined,
+      privateKey: FIREBASE_PRIVATE_KEY
+        ? FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n')
+        : undefined,
+      serviceAccountPath: FIREBASE_SERVICE_ACCOUNT_PATH || undefined,
+    },
+    trustProxy: parseTrustProxy(TRUST_PROXY),
+    mongoPool: {
+      maxPoolSize: MONGO_MAX_POOL_SIZE,
+      minPoolSize: Math.min(MONGO_MIN_POOL_SIZE, MONGO_MAX_POOL_SIZE),
+      socketTimeoutMS: MONGO_SOCKET_TIMEOUT_MS,
+    },
+    redisUrl: REDIS_URL || undefined,
+    observability: {
+      logLevel: LOG_LEVEL ?? (NODE_ENV === 'test' ? 'warn' : 'info'),
+      logFormat: LOG_FORMAT ?? (NODE_ENV === 'production' ? 'json' : 'pretty'),
+      sentryDsn: SENTRY_DSN || undefined,
+      sentryEnvironment: SENTRY_ENVIRONMENT || NODE_ENV,
     },
   };
 };

@@ -1,0 +1,68 @@
+name: CD — Gated Staging & Production Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target deployment environment
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  verify-release-gate:
+    name: Release Verification Gate
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install & verify full workspace build and tests
+        run: |
+          npm ci
+          npm run build:packages
+          npm run typecheck
+          npm run lint
+          npm run build:server
+          npm test --workspace=@keram/server
+          npm test --workspace=@keram/mobile
+          npm run build:web && npm run build:business && npm run build:admin
+
+  deploy-staging:
+    name: Deploy to Staging (Approval-Gated Placeholder)
+    needs: verify-release-gate
+    if: github.event_name == 'workflow_dispatch' && inputs.environment == 'staging' && vars.ENABLE_STAGING_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Verify staging provider hooks are configured
+        run: |
+          echo "Staging deployment gate passed. Configure Render/Vercel deploy hooks in environment secrets before enabling live triggers."
+
+  deploy-production:
+    name: Deploy to Production (Disabled Until Day 30 Release & Approval)
+    needs: verify-release-gate
+    if: github.event_name == 'workflow_dispatch' && inputs.environment == 'production' && vars.ENABLE_PRODUCTION_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Production manual approval & secret guard
+        run: |
+          echo "Production deployment requires GitHub Environment 'production' approval and provisioned cloud secrets (Day 30)."

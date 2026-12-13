@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "Kerala Tourism Multi-Platform Monorepo (Web, Mobile, Business, Admin, Server)",
   "private": true,
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
   "workspaces": [
     "packages/*",
     "server",
@@ -21,7 +25,7 @@
     "dev:admin": "npm run dev --workspace=@keram/admin",
     "dev:mobile": "npm run start --workspace=@keram/mobile",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "lint": "eslint . --ext .ts,.tsx,.js,.jsx --ignore-pattern dist --ignore-pattern .next",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx --ignore-pattern dist --ignore-pattern dist-test --ignore-pattern .next",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "clean": "rimraf \"**/dist\" \"**/.next\" \"**/node_modules\""

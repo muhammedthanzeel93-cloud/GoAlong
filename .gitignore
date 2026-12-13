@@ -13,6 +13,7 @@ out/
 
 # Production builds
 dist/
+dist-test/
 build/
 
 # Expo / React Native

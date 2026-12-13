@@ -11,13 +11,20 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "gov.kerala.tourism.keram"
+      "bundleIdentifier": "gov.kerala.tourism.keram",
+      "buildNumber": "1"
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#145C43"
       },
-      "package": "gov.kerala.tourism.keram"
-    }
+      "package": "gov.kerala.tourism.keram",
+      "versionCode": 1
+    },
+    "plugins": [
+      "expo-secure-store",
+      "./plugins/withRazorpay.js",
+      "expo-notifications"
+    ]
   }
 }
