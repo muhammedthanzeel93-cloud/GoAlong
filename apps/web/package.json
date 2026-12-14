@@ -1,7 +1,7 @@
 {
   "name": "@keram/web",
   "version": "1.0.0",
-  "description": "Kerala Tourism Official Tourist Website (Next.js 14)",
+  "description": "GoAlong public travel discovery website (Next.js 14)",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",

@@ -8,7 +8,7 @@
       "developmentClient": true,
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_APP_NAME": "Kerala Tourism (Dev)",
+        "EXPO_PUBLIC_APP_NAME": "GoAlong (Development)",
         "EXPO_PUBLIC_API_URL": "http://localhost:5000/api/v1"
       }
     },
@@ -18,14 +18,14 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_APP_NAME": "Kerala Tourism (Staging)",
+        "EXPO_PUBLIC_APP_NAME": "GoAlong (Staging)",
         "EXPO_PUBLIC_API_URL": "https://api.staging.example.com/api/v1"
       }
     },
     "production": {
       "autoIncrement": false,
       "env": {
-        "EXPO_PUBLIC_APP_NAME": "Kerala Tourism",
+        "EXPO_PUBLIC_APP_NAME": "GoAlong",
         "EXPO_PUBLIC_API_URL": "https://api.example.com/api/v1"
       }
     }

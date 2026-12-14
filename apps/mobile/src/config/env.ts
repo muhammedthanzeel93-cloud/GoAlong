@@ -4,7 +4,7 @@ export interface MobileEnvConfig {
 }
 
 const DEFAULT_API_URL = 'http://localhost:5000';
-const DEFAULT_APP_NAME = 'Kerala Tourism';
+const DEFAULT_APP_NAME = 'GoAlong';
 
 /**
  * Reads safe public runtime configuration from Expo environment variables.
@@ -12,7 +12,7 @@ const DEFAULT_APP_NAME = 'Kerala Tourism';
  */
 export function getMobileEnv(env: Record<string, string | undefined> = process.env): MobileEnvConfig {
   const rawUrl = env.EXPO_PUBLIC_API_URL?.trim();
-  // Strip trailing /api/v1 if provided in .env.example so KeramApiClient paths resolve consistently
+  // Strip trailing /api/v1 if provided in .env.example so the shared API client paths resolve consistently
   const normalizedBaseUrl = rawUrl
     ? rawUrl.replace(/\/+$/, '').replace(/\/api\/v1$/, '')
     : DEFAULT_API_URL;

@@ -1,6 +1,6 @@
-# Kerala Tourism Platform ("Keram") — Full-Stack Monorepo
+# GoAlong — Travel Discovery Platform
 
-Welcome to the **Keram Kerala Tourism Platform** full-stack monorepo. This monorepo unites the complete multi-platform ecosystem: tourist website, mobile application, business partner portal, government administration dashboard, shared TypeScript packages, and modular monolith backend API.
+Welcome to the **GoAlong** full-stack monorepo. GoAlong is an independent travel discovery platform launching in Malappuram, Kerala, with a roadmap to cover all 14 districts and expand beyond Kerala. This monorepo contains the public discovery website, traveller mobile application, local partner portal, private administration application, shared TypeScript packages, and modular backend API. GoAlong is not affiliated with Kerala Tourism or any government department.
 
 ---
 
@@ -29,10 +29,10 @@ Welcome to the **Keram Kerala Tourism Platform** full-stack monorepo. This monor
 ```
 c:\Users\aysha\Downloads\My Travelroad\My Travelroad-v1\
 ├── apps/
-│   ├── web/                    # Next.js Tourist Website (Port 3000)
-│   ├── mobile/                 # Expo React Native App (Metro 8081)
-│   ├── business/               # Next.js Partner Portal (Port 3001)
-│   └── admin/                  # Next.js Admin Governance Desk (Port 3002)
+│   ├── web/                    # Next.js discovery website (Port 3000)
+│   ├── mobile/                 # Expo traveller app (Metro 8081)
+│   ├── business/               # Next.js local partner portal (Port 3001)
+│   └── admin/                  # Next.js private operations app (Port 3002)
 │
 ├── server/                     # Express.js Modular Backend API (Port 5000)
 │   ├── src/
@@ -49,7 +49,7 @@ c:\Users\aysha\Downloads\My Travelroad\My Travelroad-v1\
 │   └── tsconfig.json
 │
 ├── packages/
-│   ├── constants/              # Kerala 14 Districts, HTTP codes, Design Tokens
+│   ├── constants/              # Kerala district list, HTTP codes, Design Tokens
 │   ├── shared-types/           # Domain TypeScript interfaces, DTOs & Enums
 │   ├── validation/             # Zod validation schemas for requests & forms
 │   └── api-client/             # Typed HTTP client wrapper for applications
@@ -86,10 +86,10 @@ npm run dev:server
 # 2. Tourist Website (Port 3000)
 npm run dev:web
 
-# 3. Business Partner Dashboard (Port 3001)
+# 3. GoAlong Local Partner Portal (Port 3001)
 npm run dev:business
 
-# 4. Admin Governance Dashboard (Port 3002)
+# 4. GoAlong Private Admin App (Port 3002)
 npm run dev:admin
 
 # 5. Tourist Mobile App (Expo Metro Bundler)
@@ -131,7 +131,7 @@ GET /api/v1/health
 {
   "success": true,
   "data": {
-    "service": "keram-backend-api",
+    "service": "goalong-backend-api",
     "version": "1.0.0",
     "status": "ok",
     "uptime": 124,

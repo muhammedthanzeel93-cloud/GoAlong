@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Kerala Tourism",
-    "slug": "keram-mobile",
+    "name": "GoAlong",
+    "slug": "goalong-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,14 +11,14 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "gov.kerala.tourism.keram",
+      "bundleIdentifier": "com.goalong.travel",
       "buildNumber": "1"
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#145C43"
       },
-      "package": "gov.kerala.tourism.keram",
+      "package": "com.goalong.travel",
       "versionCode": 1
     },
     "plugins": [

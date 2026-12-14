@@ -1,7 +1,7 @@
 {
   "name": "@keram/mobile",
   "version": "1.0.0",
-  "description": "Kerala Tourism Official Mobile Application (Expo & React Native)",
+  "description": "GoAlong traveller mobile application (Expo & React Native)",
   "main": "index.ts",
   "private": true,
   "scripts": {

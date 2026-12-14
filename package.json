@@ -1,7 +1,7 @@
 {
   "name": "keram-monorepo",
   "version": "1.0.0",
-  "description": "Kerala Tourism Multi-Platform Monorepo (Web, Mobile, Business, Admin, Server)",
+  "description": "GoAlong travel discovery platform (Web, Mobile, Partner, Admin, Server)",
   "private": true,
   "engines": {
     "node": ">=22.0.0",

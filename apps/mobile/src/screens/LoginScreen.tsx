@@ -48,7 +48,7 @@ export const LoginScreen: React.FC = () => {
         <View style={styles.card}>
           <Text style={styles.brandTitle}>My Travelroad</Text>
           <Text style={styles.subtitle}>
-            Sign in with your Kerala Tourism Tourist account to book verified stays.
+            Sign in to your GoAlong account to manage your travel bookings.
           </Text>
 
           {displayError ? (

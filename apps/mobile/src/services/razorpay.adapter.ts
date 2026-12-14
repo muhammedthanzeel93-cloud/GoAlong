@@ -91,7 +91,7 @@ export class NativeRazorpayCheckoutAdapter implements IRazorpayCheckoutAdapter {
       currency: checkout.currency,
       key: checkout.keyId,
       amount: checkout.amountPaise,
-      name: 'Kerala Tourism (Keram)',
+      name: 'GoAlong',
       order_id: checkout.orderId,
       prefill: guestPrefill,
       theme: { color: '#145C43' },

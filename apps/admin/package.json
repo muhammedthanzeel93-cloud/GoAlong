@@ -1,7 +1,7 @@
 {
   "name": "@keram/admin",
   "version": "1.0.0",
-  "description": "Kerala Responsible Tourism Mission Governance & Admin Dashboard (Next.js 14)",
+  "description": "GoAlong private operations and destination moderation console (Next.js 14)",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3002",
