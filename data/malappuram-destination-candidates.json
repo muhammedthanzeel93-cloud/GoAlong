@@ -1,0 +1,105 @@
+{
+  "dataset": "GoAlong GO-002 Malappuram destination research candidates",
+  "version": "0.1.0",
+  "preparedOn": "2026-12-14",
+  "district": "Malappuram",
+  "status": "research_candidates_not_publishable",
+  "notes": [
+    "This is a source-backed editorial shortlist, not a production seed file.",
+    "Coordinates, verified street addresses, current access rules, fees, opening hours, facilities, image rights and on-site contacts have not been independently confirmed for every record.",
+    "Do not create published Destination documents from these records until required fields are verified and an authorized admin has reviewed them."
+  ],
+  "sources": [
+    {"id":"district-admin-places","name":"Malappuram District Administration — Places of Interest","url":"https://malappuram.nic.in/en/places-of-interest/","accessed":"2026-12-14"},
+    {"id":"kerala-tourism-district","name":"Kerala Tourism — Malappuram district","url":"https://www.keralatourism.org/districts/malappuram/","accessed":"2026-12-14"},
+    {"id":"kerala-tourism-related","name":"Kerala Tourism — Places of Interest in Malappuram","url":"https://www.keralatourism.org/related-destinations/malappuram/dt9","accessed":"2026-12-14"},
+    {"id":"kerala-tourism-waterfalls","name":"Kerala Tourism — Waterfalls in Malappuram","url":"https://www.keralatourism.org/malabar/waterfalls-malappuram/218","accessed":"2026-12-14"},
+    {"id":"dtpc-sitemap","name":"DTPC Malappuram — Destinations sitemap","url":"https://www.dtpcmalappuram.com/sitemap","accessed":"2026-12-14"}
+  ],
+  "destinations": [
+    {
+      "name":"Kottakkunnu","slug":"kottakkunnu-malappuram","district":"Malappuram","locality":"Malappuram town","categoryCandidates":["Park","Viewpoint","Family activities","Heritage"],
+      "shortDescription":"A hilltop park in Malappuram city combining open views, landscaped spaces and family recreation.",
+      "description":"Kottakkunnu is a hilltop recreational area near the Malappuram District Collectorate. The district administration describes it as a hill garden with an open-air theatre, art gallery and family-oriented attractions. Its hilltop setting and historical associations make it a useful starting point for discovering Malappuram town.",
+      "sourceIds":["district-admin-places","kerala-tourism-district"],"sourceEvidence":"District administration lists its hill garden, location near the Collectorate and recreation facilities; Kerala Tourism describes its historical setting and visitor attractions.",
+      "reviewStatus":"editorial_review_required","missingBeforePublication":["GPS coordinates","current facility and attraction availability","opening hours","entry fee","approved image and usage rights","on-site contact"]
+    },
+    {
+      "name":"Nilambur Teak Museum","slug":"nilambur-teak-museum","district":"Malappuram","locality":"Nilambur","categoryCandidates":["Museum","Culture and heritage","Nature"],
+      "shortDescription":"A museum exploring the history, science and uses of teak, around 4 km from Nilambur town.",
+      "description":"The Nilambur Teak Museum is a two-storey museum operated by the Kerala Forest Research Institute. The district administration identifies it as the world's first teak museum and notes its establishment in 1995, with exhibits covering the historical, artistic and scientific aspects of teak.",
+      "sourceIds":["district-admin-places","dtpc-sitemap"],"sourceEvidence":"District administration gives the operator, approximate distance, establishment year and museum focus.",
+      "reviewStatus":"editorial_review_required","missingBeforePublication":["GPS coordinates and exact address","current opening hours and weekly closure","current entry fee","accessibility details","approved images and usage rights","current operator contact"]
+    },
+    {
+      "name":"Adyanpara Waterfalls","slug":"adyanpara-waterfalls","district":"Malappuram","locality":"Kurmbalangode, Nilambur taluk","categoryCandidates":["Waterfall","Nature","Outdoor"],
+      "shortDescription":"A forest-framed cascading waterfall in Kurmbalangode, about 14 km from Nilambur town.",
+      "description":"Adyanpara Falls is a cascading waterfall in Kurmbalangode village of Nilambur taluk. Kerala Tourism describes it as seasonal, with stronger flow during the monsoon and reduced flow in summer; visitors should check local conditions before travelling.",
+      "sourceIds":["district-admin-places","kerala-tourism-waterfalls"],"sourceEvidence":"District administration gives the village and approximate distance; Kerala Tourism notes seasonal flow conditions.",
+      "reviewStatus":"editorial_review_required","missingBeforePublication":["GPS coordinates and access point","current access and safety advisories","seasonal closure status","entry fee or parking charges","approved images and usage rights","local authority contact"]
+    },
+    {
+      "name":"Keralamkundu Waterfalls","slug":"keralamkundu-waterfalls","district":"Malappuram","locality":"Near Karuvarakundu","categoryCandidates":["Waterfall","Nature","Outdoor"],
+      "shortDescription":"A waterfall near Karuvarakundu set among the highland landscapes of eastern Malappuram.",
+      "description":"Keralamkundu Waterfalls is located near Karuvarakundu. The district administration places it about 7 km east of Karuvarakundu and describes the site as a high-elevation waterfall; Kerala Tourism also identifies it as a Malappuram waterfall destination.",
+      "sourceIds":["district-admin-places","kerala-tourism-waterfalls"],"sourceEvidence":"District administration provides the nearby town and approximate direction/distance; Kerala Tourism lists the waterfall and its setting.",
+      "reviewStatus":"editorial_review_required","missingBeforePublication":["GPS coordinates and access point","current route and road condition","current safety/access status","entry fee","approved images and usage rights","local authority contact"]
+    },
+    {
+      "name":"Kozhippara Waterfalls","slug":"kozhippara-waterfalls","district":"Malappuram","locality":"Chokkad high ranges","categoryCandidates":["Waterfall","Nature","Outdoor"],
+      "shortDescription":"A waterfall on the Chokkad stream in the high ranges of Malappuram.",
+      "description":"Kozhippara is a waterfall destination in the high ranges of Malappuram. The district administration associates it with the Chokkad stream and nearby Kakadam Poyil; Kerala Tourism lists it among the district's waterfall destinations.",
+      "sourceIds":["district-admin-places","kerala-tourism-waterfalls"],"sourceEvidence":"District administration identifies the stream and nearby landscape; Kerala Tourism provides a separate waterfall listing.",
+      "reviewStatus":"editorial_review_required","missingBeforePublication":["exact locality and GPS coordinates","official access point and route","current swimming/safety restrictions","entry fee","approved images and usage rights","local authority contact"]
+    },
+    {
+      "name":"Kadalundi Backwaters and Bird Sanctuary","slug":"kadalundi-bird-sanctuary","district":"Malappuram","locality":"Kadalundi estuary, district border area","categoryCandidates":["Wildlife","Birdwatching","Backwaters","Nature"],
+      "shortDescription":"A wetland and mangrove estuary on the Malappuram–Kozhikode border known for birdlife.",
+      "description":"Kadalundi Backwaters and Bird Sanctuary is an estuarine wetland area on the border of Kozhikode and Malappuram districts. The district administration describes its wetlands and mangroves and notes its protected-area status; Kerala Tourism highlights the area for birdwatching, including migratory birds.",
+      "sourceIds":["district-admin-places","kerala-tourism-district"],"sourceEvidence":"District administration describes the estuary, mangroves and protected-area status; Kerala Tourism describes birdwatching and migratory-season interest.",
+      "reviewStatus":"editorial_review_required","missingBeforePublication":["correct visitor entry point and district attribution","GPS coordinates","current protected-area rules and access permissions","best birding season verified with authority","fees/guide requirements","approved wildlife imagery and usage rights"]
+    },
+    {
+      "name":"Padinjarekkara Beach","slug":"padinjarekkara-beach","district":"Malappuram","locality":"Near Ponnani","categoryCandidates":["Beach","Birdwatching","Coastal"],
+      "shortDescription":"A coastal viewpoint near Ponnani where the Bharathapuzha and Tirur rivers meet the Arabian Sea.",
+      "description":"Padinjarekkara Beach is near Ponnani at the coastal meeting point of the Bharathapuzha, Tirur Puzha and Arabian Sea. The district administration lists birdwatching and visitor amenities among its attractions; water activities and facilities should be reconfirmed before publication.",
+      "sourceIds":["district-admin-places","kerala-tourism-district"],"sourceEvidence":"District administration describes the confluence, approximate distance from Tirur and Malappuram headquarters, and listed amenities.",
+      "reviewStatus":"editorial_review_required","missingBeforePublication":["GPS coordinates and access point","current water activity availability and operator licensing","current amenity availability","entry/parking charges","swimming and coastal safety advisories","approved images and usage rights"]
+    },
+    {
+      "name":"Kodikuthimala","slug":"kodikuthimala","district":"Malappuram","locality":"Perinthalmanna region","categoryCandidates":["Hill station","Viewpoint","Trekking","Nature"],
+      "shortDescription":"A hill destination in Malappuram known for green slopes and elevated viewpoints.",
+      "description":"Kodikuthimala is a hill destination in Malappuram. The district administration describes perennial springs and green hills and records an elevation of about 522 metres; route, trail and weather conditions need local confirmation.",
+      "sourceIds":["district-admin-places","kerala-tourism-related"],"sourceEvidence":"District administration identifies the hill landscape and approximate elevation; Kerala Tourism includes Kodikuthimala among Malappuram attractions.",
+      "reviewStatus":"editorial_review_required","missingBeforePublication":["GPS coordinates and trailhead","route and trail difficulty","current access/parking conditions","weather and safety guidance","entry fee","approved images and usage rights"]
+    },
+    {
+      "name":"Thunchan Paramba Memorial","slug":"thunchan-paramba-memorial","district":"Malappuram","locality":"Tirur","categoryCandidates":["Culture and heritage","Museum","Literature"],
+      "shortDescription":"A literary heritage site associated with Thunchath Ezhuthachan in Tirur.",
+      "description":"Thunchan Paramba is identified by the district administration as the birthplace of Thunchath Ezhuthachan. The site preserves literary and cultural exhibits and is associated with the Vijayadasami Vidyarambham tradition; event dates and visitor access should be checked with the memorial trust.",
+      "sourceIds":["district-admin-places","kerala-tourism-related"],"sourceEvidence":"District administration describes the site's association with Ezhuthachan, exhibits and Vidyarambham.",
+      "reviewStatus":"editorial_review_required","missingBeforePublication":["GPS coordinates and exact address","current visitor hours and trust contact","event calendar and visitor rules","entry fee","approved images and usage rights","accessibility information"]
+    },
+    {
+      "name":"Thirunavaya Navamukunda Temple and Mamankam Heritage","slug":"thirunavaya-navamukunda-temple","district":"Malappuram","locality":"Thirunavaya, Bharathapuzha riverbank","categoryCandidates":["Heritage","Places of worship","Culture"],
+      "shortDescription":"A historic temple and heritage landscape beside the Bharathapuzha at Thirunavaya.",
+      "description":"Thirunavaya is a heritage destination on the banks of the Bharathapuzha and is associated with the historic Mamankam festival. The district administration lists the temple and nearby Mamankam monuments; visitors should confirm current worship-site etiquette and access conditions before visiting.",
+      "sourceIds":["district-admin-places","kerala-tourism-district"],"sourceEvidence":"District administration describes the temple's riverbank location and Mamankam monuments; Kerala Tourism identifies Thirunavaya as a prominent heritage and pilgrimage site.",
+      "reviewStatus":"editorial_review_required","missingBeforePublication":["GPS coordinates and visitor access point","temple trust contact and current visiting rules","monument list and protection status","photography restrictions","approved images and usage rights"]
+    },
+    {
+      "name":"Pazhayangadi Mosque, Kondotty","slug":"pazhayangadi-mosque-kondotty","district":"Malappuram","locality":"Kondotty","categoryCandidates":["Heritage","Architecture","Places of worship"],
+      "shortDescription":"A notable mosque in Kondotty known for its white dome and annual Valia Nercha.",
+      "description":"Pazhayangadi Mosque is located in Kondotty. The district administration notes its distinctive white dome and the annual Valia Nercha festival; visitors should respect worship practices and verify visitor access with local custodians.",
+      "sourceIds":["district-admin-places","kerala-tourism-related"],"sourceEvidence":"District administration provides the location, architectural note and festival reference.",
+      "reviewStatus":"editorial_review_required","missingBeforePublication":["GPS coordinates and exact address","visitor access rules and dress etiquette","festival dates confirmed for current year","photography restrictions","approved exterior images and usage rights"]
+    },
+    {
+      "name":"Nedumkayam Rainforest","slug":"nedumkayam-rainforest","district":"Malappuram","locality":"Nilambur region","categoryCandidates":["Forest","Nature","Wildlife","Trekking"],
+      "shortDescription":"A dense forest destination in the Nilambur region, associated with the Nilgiri Biosphere Reserve.",
+      "description":"Nedumkayam is a forest destination in the Nilambur region. The district administration describes it as a dense forest with varied flora and fauna and part of the Nilgiri Biosphere Reserve. Entry permissions, guide requirements and current forest access rules must be confirmed with the relevant forest authority.",
+      "sourceIds":["district-admin-places","kerala-tourism-related","dtpc-sitemap"],"sourceEvidence":"District administration describes its forest setting and biodiversity; Kerala Tourism and DTPC list it as a Malappuram destination.",
+      "reviewStatus":"editorial_review_required","missingBeforePublication":["GPS coordinates and official entry gate","Forest Department access permissions and current restrictions","guide requirements and safety conditions","fees and booking process","approved images and usage rights","seasonal closures"]
+    }
+  ]
+}
